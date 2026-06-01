@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINAR CHTRIST V1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+        * { font-family: 'Orbitron', sans-serif; margin:0; padding:0; box-sizing:border-box; }
+        body { background: #0a1428; color: #fff; overflow-x: hidden; }
+        .bg-animate { position: fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; opacity:0.3; }
+        .card { background: rgba(16, 31, 60, 0.8); border-radius:16px; border:1px solid #1e3a8a; backdrop-filter: blur(8px); }
+        .btn-blue { background: linear-gradient(135deg, #165DFF 0%, #0F48C9 100%); transition: all 0.3s; }
+        .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(22, 93, 255, 0.3); }
+    </style>
+</head>
+<body>
+    <!-- Background Animasi -->
+    <video class="bg-animate" autoplay muted loop>
+        <source src="https://files.catbox.moe/05fauc.mp4" type="video/mp4">
+    </video>
+
+    <!-- Halaman Utama -->
+    <div id="page1" class="min-h-screen flex flex-col items-center justify-center p-6">
+        <img src="https://files.catbox.moe/leqawn.jpg" alt="Profil" class="w-24 h-24 rounded-full mb-4 border-2 border-blue-500 shadow-lg">
+        <h1 class="text-4xl font-bold text-blue-400 mb-2">SINAR CHTRIST V1</h1>
+        <p class="text-gray-300 mb-8">Silakan masuk atau beli akses untuk melanjutkan</p>
+
+        <button onclick="goToLogin()" class="btn-blue w-full max-w-md py-3 rounded-xl text-lg font-semibold mb-4 flex items-center justify-center gap-2">
+            <i class="fa fa-sign-in"></i> Masuk
+        </button>
+
+        <a href="https://wa.me/6283176483658" class="btn-blue w-full max-w-md py-3 rounded-xl text-lg font-semibold mb-8 flex items-center justify-center gap-2" target="_blank">
+            <i class="fa fa-shopping-cart"></i> Beli Akses
+        </a>
+
+        <div class="w-full max-w-md flex justify-center gap-4">
+            <a href="https://t.me/+6283176483658" class="bg-blue-600/40 px-6 py-2 rounded-lg flex items-center gap-2 hover:bg-blue-600/60 transition" target="_blank">
+                <i class="fa fa-telegram"></i> Telegram
+            </a>
+            <a href="https://wa.me/6283176483658" class="bg-green-600/40 px-6 py-2 rounded-lg flex items-center gap-2 hover:bg-green-600/60 transition" target="_blank">
+                <i class="fa fa-whatsapp"></i> WhatsApp
+            </a>
+        </div>
+
+        <p class="absolute bottom-6 text-sm text-gray-400">© 2026 SINAR CHTRIST V1</p>
+    </div>
+
+    <!-- Halaman Login -->
+    <div id="page2" class="min-h-screen hidden flex-col items-center justify-center p-6">
+        <img src="https://files.catbox.moe/leqawn.jpg" alt="Profil" class="w-20 h-20 rounded-full mb-4 border-2 border-blue-400">
+        <h2 class="text-3xl font-bold text-blue-300 mb-2">Selamat Datang Kembali</h2>
+        <p class="text-gray-300 mb-8">Masukkan akun Anda untuk melanjutkan</p>
+
+        <div class="card w-full max-w-md p-6 space-y-4">
+            <div>
+                <label class="flex items-center gap-2 mb-2 text-gray-300">
+                    <i class="fa fa-user"></i> Username
+                </label>
+                <input type="text" id="username" class="w-full bg-slate-800/70 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="Masukkan username">
+            </div>
+            <div>
+                <label class="flex items-center gap-2 mb-2 text-gray-300">
+                    <i class="fa fa-lock"></i> Password
+                </label>
+                <input type="password" id="password" class="w-full bg-slate-800/70 border border-slate-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-blue-500" placeholder="Masukkan password">
+            </div>
+
+            <button onclick="checkLogin()" class="btn-blue w-full py-3 rounded-lg text-lg font-semibold mt-4">
+                <i class="fa fa-sign-in"></i> MASUK
+            </button>
+        </div>
+    </div>
+    <!-- Halaman Loading -->
+    <div id="loading" class="hidden fixed inset-0 bg-slate-900/95 flex flex-col items-center justify-center z-50">
+        <video autoplay muted loop class="w-40 h-40 mb-6">
+            <source src="https://files.catbox.moe/hydumg.mp4" type="video/mp4">
+        </video>
+        <img src="https://files.catbox.moe/leqawn.jpg" alt="Profil" class="w-20 h-20 rounded-full mb-4 border-2 border-blue-400">
+        <h3 class="text-xl font-bold text-blue-300 mb-1">SINAR CHTRIST V1</h3>
+        <p class="text-sm text-gray-400 mb-4">Project by @MBBYY</p>
+        <div class="w-64 h-3 bg-slate-700 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-blue-500 w-0 transition-all duration-150"></div>
+        </div>
+        <p id="progressText" class="mt-2 text-sm">Memuat... 0%</p>
+    </div>
+
+    <!-- Halaman Beranda -->
+    <div id="dashboard" class="hidden min-h-screen bg-slate-900/80">
+        <div class="p-4">
+            <!-- Header Profil -->
+            <div class="card p-4 mb-6 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="https://files.catbox.moe/29of6j.jpg" alt="Profil" class="w-12 h-12 rounded-full border-2 border-green-400">
+                    <div>
+                        <p class="text-lg font-semibold">Halo, Garzzy 👋</p>
+                        <p class="text-sm text-green-400 font-semibold">DEVELOPER • Exp: 2999.09.09</p>
+                    </div>
+                </div>
+                <span class="bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm font-medium">LIVE</span>
+            </div>
+
+            <!-- Berita / Slider Video -->
+            <div class="card p-4 mb-6">
+                <h3 class="text-lg font-semibold mb-3 text-blue-300">Berita Terbaru</h3>
+                <div class="overflow-x-auto flex gap-4 pb-2">
+                    <video controls class="w-60 h-40 rounded-lg object-cover border border-slate-700">
+                        <source src="https://files.catbox.moe/r55g9g.mp4" type="video/mp4">
+                    </video>
+                    <video controls class="w-60 h-40 rounded-lg object-cover border border-slate-700">
+                        <source src="https://files.catbox.moe/pg7zzh.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <!-- Menu Cepat -->
+            <div class="space-y-3 mb-8">
+                <button onclick="notifProses()" class="card w-full p-4 flex items-center justify-between hover:bg-slate-700/40 transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-paper-plane text-blue-400 text-xl"></i>
+                        <span>Info Channel</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-gray-400"></i>
+                </button>
+                <button onclick="notifProses()" class="card w-full p-4 flex items-center justify-between hover:bg-slate-700/40 transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa fa-bug text-red-400 text-xl"></i>
+                        <span>Bug Sender</span>
+                    </div>
+                    <i class="fa fa-chevron-right text-gray-400"></i>
+                </button>
+            </div>
+            <!-- Navigasi Bawah -->
+            <div class="fixed bottom-0 left-0 right-0 bg-slate-800/90 border-t border-slate-700 px-6 py-3 flex justify-between">
+                <button onclick="showPage('dashboard')" class="flex flex-col items-center gap-1 text-blue-400">
+                    <i class="fa fa-home text-lg"></i>
+                    <span class="text-xs">Beranda</span>
+                </button>
+                <button onclick="showPage('waBlast')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-blue-400">
+                    <i class="fa fa-whatsapp text-lg"></i>
+                    <span class="text-xs">WA Blast</span>
+                </button>
+                <button onclick="showPage('infoPage')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-blue-400">
+                    <i class="fa fa-info-circle text-lg"></i>
+                    <span class="text-xs">Informasi</span>
+                </button>
+                <button onclick="showPage('devicePage')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-blue-400">
+                    <i class="fa fa-mobile text-lg"></i>
+                    <span class="text-xs">Device</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman WA Blast -->
+    <div id="waBlast" class="hidden min-h-screen bg-slate-900/80 p-4 pb-20">
+        <div class="card p-4 mb-6">
+            <video autoplay muted loop class="w-full h-32 rounded-lg mb-4 object-cover">
+                <source src="https://files.catbox.moe/035kzm.mp4" type="video/mp4">
+            </video>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://files.catbox.moe/29of6j.jpg" alt="Profil" class="w-10 h-10 rounded-full">
+                    <div>
+                        <p class="font-semibold">Garzzy</p>
+                        <p class="text-xs text-gray-400">Exp: 2999.09.09</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab -->
+            <div class="flex mb-4 gap-2">
+                <button class="tab-btn active bg-blue-600/40 px-4 py-2 rounded-t-lg" onclick="switchTab('nomor')">Bug Nomor</button>
+                <button class="tab-btn bg-slate-700/50 px-4 py-2 rounded-t-lg" onclick="switchTab('grup')">Bug Grup</button>
+            </div>
+
+            <!-- Konten Tab Nomor -->
+            <div id="tabNomor" class="space-y-4">
+                <div>
+                    <label class="text-sm text-gray-300 mb-1 block">Nomor Target</label>
+                    <input type="text" class="w-full bg-slate-800/70 border border-slate-600 rounded-lg px-4 py-3" placeholder="Contoh: +62812xxxxxxxxx">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-300 mb-1 block">Pilih Bug</label>
+                    <select class="w-full bg-slate-800/70 border border-slate-600 rounded-lg px-4 py-3">
+                        <option>Blank Android</option>
+                        <option>Hard Mania</option>
+                        <option>For Close</option>
+                        <option>Delay Invisible</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-sm text-gray-300 mb-1 block">Sender Type</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="notifGlobal()" class="bg-slate-700/60 p-3 rounded-lg border border-slate-600 hover:border-yellow-500 transition">
+                            <i class="fa fa-globe text-yellow-400 mb-1"></i>
+                            <p class="text-sm">Global</p>
+                            <p class="text-xs text-gray-400">0 sender</p>
+                        </button>
+                        <button class="bg-green-900/40 p-3 rounded-lg border border-green-500">
+                            <i class="fa fa-user-secret text-green-400 mb-1"></i>
+                            <p class="text-sm">Private</p>
+                            <p class="text-xs text-gray-400">Session kamu sendiri</p>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn-blue w-full py-3 rounded-lg font-semibold text-lg mt-2">
+                    EXECUTE ATTACK
+                </button>
+                <p class="text-center text-sm text-gray-400">Riwayat Bug</p>
+            </div>
+            <!-- Konten Tab Grup -->
+            <div id="tabGrup" class="hidden space-y-4">
+                <div>
+                    <label class="text-sm text-gray-300 mb-1 block">Link Grup WhatsApp</label>
+                    <input type="text" class="w-full bg-slate-800/70 border border-slate-600 rounded-lg px-4 py-3" placeholder="Contoh: https://chat.whatsapp...">
+                </div>
+                <div>
+                    <label class="text-sm text-gray-300 mb-1 block">Pilih Bug</label>
+                    <select class="w-full bg-slate-800/70 border border-slate-600 rounded-lg px-4 py-3">
+                        <option>Delay Invisible [BUG NUMBER]</option>
+                    </select>
+                </div>
+                <button class="btn-blue w-full py-3 rounded-lg font-semibold text-lg">
+                    EXECUTE ATTACK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Informasi -->
+    <div id="infoPage" class="hidden min-h-screen bg-slate-900/80 p-6 pb-20">
+        <video class="bg-animate" autoplay muted loop>
+            <source src="https://files.catbox.moe/5fia9e.mp4" type="video/mp4">
+        </video>
+
+        <div class="card p-6 text-center space-y-4">
+            <h2 class="text-2xl font-bold text-blue-300 mb-4">INFORMASI APLIKASI</h2>
+            <div class="space-y-2 text-left">
+                <p><span class="text-gray-400">Developer :</span> Garzzy</p>
+                <p><span class="text-gray-400">Owner :</span> MBBYY</p>
+                <p><span class="text-gray-400">Versi Aplikasi :</span> CHTRIST V1</p>
+                <p><span class="text-gray-400">WhatsApp :</span> +62 831-7648-3658</p>
+                <p><span class="text-gray-400">Telegram :</span> +6287829510593</p>
+                <p><span class="text-gray-400">TikTok :</span> @garzzysytlee</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Device -->
+    <div id="devicePage" class="hidden min-h-screen bg-slate-900/80 p-6 pb-20">
+        <div class="card p-6 text-center">
+            <h2 class="text-2xl font-bold text-red-400 mb-6">CHTRIST V1.0</h2>
+            <p class="text-lg mb-4">Halo CHTRIST V1 Nih</p>
+
+            <div class="bg-slate-800/70 rounded-lg p-4 mb-6">
+                <div class="flex justify-around mb-4">
+                    <div>
+                        <p class="text-gray-400 text-sm">TARGET AKTIF</p>
+                        <p class="text-3xl text-red-500 font-bold">0</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-400 text-sm">TOTAL UNIT</p>
+                        <p class="text-3xl text-red-500 font-bold">0</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm">TERTEMUKAN TIDAK ADA PERANGKAT</p>
+                <p class="text-xs text-gray-500 mt-1">Pastikan APK target sudah dijalankan</p>
+            </div>
+
+            <!-- Menu Samping Kiri -->
+            <div class="fixed top-0 left-0 h-full w-64 bg-slate-900/95 shadow-2xl transform -translate-x-full transition-transform duration-300 z-40" id="sidebar">
+                <div class="p-4 text-center">
+                    <video class="w-full h-24 rounded-lg mb-3 object-cover" autoplay muted loop>
+                        <source src="https://files.catbox.moe/r55g9g.mp4" type="video/mp4">
+                    </video>
+                    <img src="https://files.catbox.moe/29of6j.jpg" alt="Profil" class="w-16 h-16 rounded-full mx-auto mb-2 border-2 border-blue-400">
+                    <p class="font-semibold">Developer: Garzzy</p>
+                    <p class="text-xs text-gray-400 mb-1">Owner: MBBYY</p>
+                    <p class="text-xs">TikTok: @garzzysytlee</p>
+                    <p class="text-xs">WA: +62 831-7648-3658</p>
+                </div>
+            </div>
+            <button onclick="toggleSidebar()" class="absolute top-4 left-4 text-xl">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </div>
+    <!-- Notifikasi -->
+    <div id="notification" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-800/95 border border-blue-500 px-6 py-3 rounded-lg shadow-2xl z-50">
+        <p id="notifText"></p>
+    </div>
+
+    <script>
+        // Pindah Halaman
+        function goToLogin() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('div[id^="page"], div[id="dashboard"], div[id="waBlast"], div[id="infoPage"], div[id="devicePage"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // Login
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if(user === "Garzzy" && pass === "123455") {
+                document.getElementById('page2').classList.add('hidden');
+                document.getElementById('loading').classList.remove('hidden');
+                loadProgress();
+            } else {
+                alert("Username atau Password salah!");
+            }
+        }
+
+        // Progress Bar
+        function loadProgress() {
+            let percent = 0;
+            const bar = document.getElementById('progressBar');
+            const text = document.getElementById('progressText');
+
+            const interval = setInterval(() => {
+                percent += 5;
+                bar.style.width = percent + "%";
+                text.innerText = `Memuat... ${percent}%`;
+
+                if(percent >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        document.getElementById('loading').classList.add('hidden');
+                        document.getElementById('dashboard').classList.remove('hidden');
+                    }, 500);
+                }
+            }, 100);
+        }
+
+        // Notifikasi
+        function notifProses() {
+            const notif = document.getElementById('notification');
+            document.getElementById('notifText').innerText = "Dalam proses, mohon sabar 🕐";
+            notif.classList.remove('hidden');
+            setTimeout(() => notif.classList.add('hidden'), 2500);
+        }
+
+        function notifGlobal() {
+            const notif = document.getElementById('notification');
+            document.getElementById('notifText').innerText = "Tidak tersedia sender global";
+            notif.classList.remove('hidden');
+            setTimeout(() => notif.classList.add('hidden'), 2500);
+        }
+
+        // Tab Switch
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active','bg-blue-600/40'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.add('bg-slate-700/50'));
+
+            if(tab === 'nomor') {
+                event.target.classList.add('active','bg-blue-600/40');
+                document.getElementById('tabNomor').classList.remove('hidden');
+                document.getElementById('tabGrup').classList.add('hidden');
+            } else {
+                event.target.classList.add('active','bg-blue-600/40');
+                document.getElementById('tabGrup').classList.remove('hidden');
+                document.getElementById('tabNomor').classList.add('hidden');
+            }
+        }
+
+        // Sidebar
+        function toggleSidebar() {
+            const side = document.getElementById('sidebar');
+            side.classList.toggle('-translate-x-full');
+        }
+    </script>
+    <style>
+        .tab-btn.active {
+            background-color: rgba(30, 64, 175, 0.4) !important;
+            border-bottom: 2px solid #3B82F6;
+        }
+    </style>
+</body>
+</html>
